@@ -1,7 +1,7 @@
 # Estado do Projeto — Clínica Base
 
 - [x] **Bloco 0:** Governança, repositório git, AGENTE.md e catálogo de skills.
-- [ ] **Bloco 1:** Fundação do projeto Laravel 13, Filament e ferramentas de qualidade.
+- [x] **Bloco 1:** Fundação do projeto Laravel 13 (`v13.35.0`), Filament (`v5.10.1`), Livewire (`v4.4.7`), Pest (`v4.7.8`), Larastan (`v3.13.0`), Pint (`v1.32.1`) e banco de dados `clinicabase`.
 - [ ] **Bloco 2:** Compatibilidade com HostGator e scripts de preflight.
 - [ ] **Bloco 3:** Modelo de dados (Migrations, Models, Enums, Slugs e Redirects).
 - [ ] **Bloco 4:** Painel Filament — Núcleo (Auth, Users, Settings, Turnstile).
