@@ -4,7 +4,7 @@
 - [x] **Bloco 1:** Fundação do projeto Laravel 13 (`v13.35.0`), Filament (`v5.10.1`), Livewire (`v4.4.7`), Pest (`v4.7.8`), Larastan (`v3.13.0`), Pint (`v1.32.1`) e banco de dados `clinicabase`.
 - [x] **Bloco 2:** Compatibilidade com HostGator e scripts de preflight.
 - [x] **Bloco 3:** Modelo de dados (Migrations, Models, Enums, Slugs e Redirects 301, Seeders e Testes).
-- [ ] **Bloco 4:** Painel Filament — Núcleo (Auth, Users, Settings, Turnstile).
+- [x] **Bloco 4:** Painel Filament — Núcleo (Auth, UserResource, UserPolicy, ManageSiteSettings, Turnstile Seguro).
 - [ ] **Bloco 5:** Painel Filament — Conteúdo (Páginas, Especialidades, Exames, Combos, Blog, Equipe).
 - [ ] **Bloco 5B:** Painel Filament — Agenda & Agendamento em Tempo Real.
 - [ ] **Bloco 6:** Site Institucional em Vite + Tailwind (10 páginas integradas).
