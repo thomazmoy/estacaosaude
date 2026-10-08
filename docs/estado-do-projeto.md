@@ -1,0 +1,13 @@
+# Estado do Projeto — Clínica Base
+
+- [x] **Bloco 0:** Governança, repositório git, AGENTE.md e catálogo de skills.
+- [ ] **Bloco 1:** Fundação do projeto Laravel 13, Filament e ferramentas de qualidade.
+- [ ] **Bloco 2:** Compatibilidade com HostGator e scripts de preflight.
+- [ ] **Bloco 3:** Modelo de dados (Migrations, Models, Enums, Slugs e Redirects).
+- [ ] **Bloco 4:** Painel Filament — Núcleo (Auth, Users, Settings, Turnstile).
+- [ ] **Bloco 5:** Painel Filament — Conteúdo (Páginas, Especialidades, Exames, Combos, Blog, Equipe).
+- [ ] **Bloco 5B:** Painel Filament — Agenda & Agendamento em Tempo Real.
+- [ ] **Bloco 6:** Site Institucional em Vite + Tailwind (10 páginas integradas).
+- [ ] **Bloco 7:** SEO Avançado, Acessibilidade WCAG 2.2 AA e Conformidade LGPD.
+- [ ] **Bloco 8:** Bateria de Testes Automatizados (Pest) e Análise Estática (Larastan/Pint).
+- [ ] **Bloco 10:** Documentação de Instalação e Entrega Final.
