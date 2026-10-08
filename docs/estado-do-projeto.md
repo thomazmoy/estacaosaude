@@ -73,6 +73,12 @@
 - [x] Gerenciamento de usuários em [UserResource](file:///Applications/XAMPP/xamppfiles/htdocs/clinicabase/app/Filament/Resources/Users/UserResource.php).
 - [x] Política de acesso estrita em [UserPolicy](file:///Applications/XAMPP/xamppfiles/htdocs/clinicabase/app/Policies/UserPolicy.php) (Editor não acessa configurações do site e usuários não podem se autoexcluir).
 - [x] Página customizada [ManageSiteSettings](file:///Applications/XAMPP/xamppfiles/htdocs/clinicabase/app/Filament/Pages/ManageSiteSettings.php) para gestão de dados da clínica, cores, links sociais e chaves do Cloudflare Turnstile com segredo criptografado.
+- [x] Localização integral em Português do Brasil (pt_BR):
+  - [x] Página inicial com título `"Painel Administrativo"` e rota [Dashboard](file:///Applications/XAMPP/xamppfiles/htdocs/clinicabase/app/Filament/Pages/Dashboard.php).
+  - [x] Remoção de widgets em inglês de desenvolvedor (`FilamentInfoWidget`).
+  - [x] Todos os 5 enums implementando contratos oficiais `HasLabel` e `HasColor` do Filament.
+  - [x] 100% dos formulários (Schemas) e tabelas (Tables) dos 16 Resources com rótulos `->label()` em português brasileiro e moeda em `R$` (`BRL`).
+  - [x] Arquivos de tradução e validação oficiais em `lang/pt_BR/`.
 
 ### [x] Bloco 5: Painel Filament — Conteúdo Institucional (12 Resources)
 - [x] [PageResource](file:///Applications/XAMPP/xamppfiles/htdocs/clinicabase/app/Filament/Resources/Pages/PageResource.php) (Páginas institucionais com SEO).
