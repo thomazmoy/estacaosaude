@@ -74,3 +74,33 @@ test('user policy impede usuário de excluir a si próprio', function () {
     // Mas não pode excluir a si mesmo
     expect($policy->delete($admin, $admin))->toBeFalse();
 });
+
+test('usuário admin autenticado consegue acessar todas as seções de conteúdo e agenda', function () {
+    $admin = User::factory()->create([
+        'role' => UserRole::Admin,
+    ]);
+
+    $routes = [
+        '/admin/pages',
+        '/admin/consultations',
+        '/admin/exams',
+        '/admin/combos',
+        '/admin/team-members',
+        '/admin/testimonials',
+        '/admin/banners',
+        '/admin/partners',
+        '/admin/menus',
+        '/admin/benefit-card-plans',
+        '/admin/benefit-card-leads',
+        '/admin/contact-messages',
+        '/admin/professionals',
+        '/admin/appointments',
+        '/admin/schedule-exceptions',
+    ];
+
+    foreach ($routes as $route) {
+        $this->actingAs($admin)
+            ->get($route)
+            ->assertSuccessful();
+    }
+});

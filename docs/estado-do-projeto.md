@@ -5,9 +5,9 @@
 - [x] **Bloco 2:** Compatibilidade com HostGator e scripts de preflight.
 - [x] **Bloco 3:** Modelo de dados (Migrations, Models, Enums, Slugs e Redirects 301, Seeders e Testes).
 - [x] **Bloco 4:** Painel Filament — Núcleo (Auth, UserResource, UserPolicy, ManageSiteSettings, Turnstile Seguro).
-- [ ] **Bloco 5:** Painel Filament — Conteúdo (Páginas, Especialidades, Exames, Combos, Blog, Equipe).
-- [ ] **Bloco 5B:** Painel Filament — Agenda & Agendamento em Tempo Real.
-- [ ] **Bloco 6:** Site Institucional em Vite + Tailwind (10 páginas integradas).
+- [x] **Bloco 5:** Painel Filament — Conteúdo Institucional (12 Resources: Páginas, Consultas, Exames, Combos, Equipe, Banners, Depoimentos, Parceiros, Menus, Planos e Leads).
+- [x] **Bloco 5B:** Painel Filament — Agenda & Agendamento em Tempo Real (ProfessionalResource, AppointmentResource, ScheduleExceptionResource).
+- [ ] **Bloco 6:** Site Institucional em Vite + Tailwind (10 páginas integradas, SEO, Schema.org e Agendamento Online).
 - [ ] **Bloco 7:** SEO Avançado, Acessibilidade WCAG 2.2 AA e Conformidade LGPD.
 - [ ] **Bloco 8:** Bateria de Testes Automatizados (Pest) e Análise Estática (Larastan/Pint).
 - [ ] **Bloco 10:** Documentação de Instalação e Entrega Final.
