@@ -183,3 +183,21 @@ test('slug catch-all resolve páginas e procedimentos dinâmicos', function (): 
     $response->assertStatus(200);
     $response->assertSee('Otorrinolaringologia Avançada');
 });
+
+test('sitemap xml é gerado com cabeçalho correto e lista urls ativas', function (): void {
+    $response = $this->get('/sitemap.xml');
+
+    $response->assertStatus(200);
+    $response->assertHeader('Content-Type', 'application/xml');
+    $response->assertSee('<urlset', false);
+    $response->assertSee('<loc>', false);
+});
+
+test('robots txt é gerado bloqueando rotas administrativas', function (): void {
+    $response = $this->get('/robots.txt');
+
+    $response->assertStatus(200);
+    $response->assertHeader('Content-Type', 'text/plain; charset=UTF-8');
+    $response->assertSee('Disallow: /admin/');
+    $response->assertSee('Sitemap:');
+});

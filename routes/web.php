@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\AppointmentController;
+use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SiteController;
 use App\Http\Controllers\SlugController;
 use Illuminate\Support\Facades\Route;
@@ -33,5 +34,9 @@ Route::post('/agendamento/reservar', [AppointmentController::class, 'store'])->n
 Route::get('/agendamento/confirmado', [AppointmentController::class, 'confirmed'])->name('agendamento.confirmado');
 Route::get('/agendamento/cancelar/{token}', [AppointmentController::class, 'cancel'])->name('agendamento.cancel');
 
-// 6. Catch-All Dinâmico via Slugs e Redirects 301
+// 6. SEO Técnico: Sitemap XML e Robots.txt
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
+
+// 7. Catch-All Dinâmico via Slugs e Redirects 301
 Route::get('{path}', [SlugController::class, 'resolve'])->where('path', '.*');

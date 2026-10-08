@@ -1,58 +1,153 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Clínica Base — Sistema Integrado de Saúde & Gestão Médica
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema completo, moderno e flexível desenvolvido sob medida para clínicas médicas, odontológicas e centros de diagnóstico. Construído com **Laravel 13**, **PHP 8.4+**, **Filament Admin v5**, **Livewire 4**, **Vite** e **Tailwind CSS**.
 
-## About Laravel
+Projetado especificamente para rodar com máxima estabilidade e performance tanto em ambiente de desenvolvimento local quanto em hospedagens compartilhadas como a **HostGator (Plano Turbo com cPanel)**.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🌟 Principais Recursos
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 1. Painel Administrativo de Alta Performance (Filament v5)
+- **Acesso Seguro em `/admin`:** Gestão de usuários com perfis (`Administrador`, `Editor de Conteúdo`) e políticas de autorização estritas (Policy).
+- **Configurações Gerais da Clínica (`ManageSiteSettings`):**
+  - Dados da clínica (nome, slogan, telefone fixo, WhatsApp comercial, horários).
+  - Cores institucionais personalizáveis em tempo real.
+  - Endereço completo e link do Google Maps.
+  - Links oficiais das redes sociais.
+  - **Segurança Anti-Spam com Cloudflare Turnstile:** Configuração de Chave do Site e Chave Secreta gravada no banco com **criptografia de ponta a ponta** (cast `encrypted`).
+- **Gestão Completa de Conteúdo:**
+  - 10 Páginas institucionais com edição de texto e metadados SEO.
+  - Consultas e Especialidades Médicas com valores e descrições.
+  - Exames Laboratoriais e Diagnósticos por Imagem com orientações de preparo.
+  - Combos e Check-ups preventivos com associação dinâmica de procedimentos e economia calculada.
+  - Corpo Clínico (médicos e especialistas com registro CRM/CRO e biografia).
+  - Depoimentos de Pacientes com sistema de 5 estrelas.
+  - Banners promocionais com controle de ordem e links.
+  - Parceiros e Convênios.
+  - Menus de Navegação estruturados (Cabeçalho e Rodapé).
+  - Planos do Cartão de Benefícios com listagem dinâmica de vantagens.
+  - Leads do Cartão de Benefícios e Mensagens de Contato recebidas com acompanhamento de status.
 
-## Learning Laravel
+### 2. Agenda Médica & Agendamento Online em Tempo Real
+- **Grade Semanal Flexível:** Cada profissional possui regras configuráveis de dia da semana, horários de início/fim e duração dos slots.
+- **Bloqueios e Exceções:** Cadastro de ausências, feriados e bloqueios específicos por médico ou para toda a clínica.
+- **Cálculo Dinâmico de Vagas Livres:** Endpoint em tempo real que calcula vagas disponíveis no dia selecionado, respeitando antecedência mínima e eliminando conflitos.
+- **Proteção Concorrente Transacional:** Bloqueio pessimista de banco (`lockForUpdate` em transação) contra duplo agendamento no mesmo horário.
+- **Cancelamento Seguro por Token:** Cada reserva gera um token hash criptográfico exclusivo de 64 caracteres permitindo cancelamento com 1 clique pelo paciente sem exigir login.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 3. Site Institucional Moderno & Responsivo (10 Páginas)
+Construído com componentes Blade limpos e estilizado com **Tailwind CSS v4** compilado via **Vite**:
+1. **Início (`/`):** Hero moderno, diferenciais, destaques de especialidades, exames, check-ups, clube de benefícios e depoimentos.
+2. **Sobre (`/sobre`):** História da clínica, missão, visão e valores.
+3. **Consultas (`/consultas`):** Catálogo de especialidades com busca em tempo real e valores.
+4. **Exames (`/exames`):** Lista completa de exames laboratoriais e diagnósticos por imagem com preparo orientativo.
+5. **Combos (`/combos`):** Pacotes preventivos com economia real e lista de itens inclusos.
+6. **Agendamento Online (`/agendamento-online`):** Fluxo intuitivo em 4 passos com seleção interativa de horários livres em tempo real.
+7. **Equipe (`/equipe`):** Corpo clínico com CRM/RQE e botão direto para agendar com o profissional.
+8. **Blog (`/blog`):** Artigos educativos sobre saúde e prevenção.
+9. **Cartão de Benefícios (`/cartao-de-beneficios`):** Dois canais distintos de contratação (WhatsApp comercial direto ou formulário para retorno que salva lead no painel; **sem coleta desnecessária de CPF**).
+10. **Contato (`/contato`):** Informações de localização, horário de funcionamento, mapa e formulário protegido contra spam.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 4. SEO Técnico e Conformidade LGPD
+- **Preservação de SEO com Redirecionamentos 301 Automáticos:** A alteração de qualquer slug de página, especialidade ou exame no painel gera automaticamente uma entrada de redirecionamento 301 da URL antiga para a nova.
+- **Dados Estruturados Schema.org:** Marcação JSON-LD oficial do tipo `MedicalClinic`.
+- **Sitemap XML Dinâmico (`/sitemap.xml`) e Robots.txt (`/robots.txt`):** Indexação otimizada e blindagem das rotas administrativas.
+- **Banner de Cookies & LGPD:** Notificação de consentimento no rodapé e registro de hash de IP e timestamp nos formulários de envio.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## 💻 Requisitos do Ambiente
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- **PHP:** `8.4.1` ou superior (com extensões `pdo_mysql`, `intl`, `gd`, `zip`, `mbstring`, `openssl`, `curl`).
+- **Banco de Dados:** MySQL 8.0+ ou MariaDB 10.4+.
+- **Node.js (para compilação local dos assets):** v22+ ou v24 LTS.
+- **Composer:** v2.7+.
+
+---
+
+## 🚀 Instalação e Execução Local
 
 ```bash
-composer require laravel/boost --dev
+# 1. Clone o repositório ou acesse a pasta
+cd /Applications/XAMPP/xamppfiles/htdocs/clinicabase
 
-php artisan boost:install
+# 2. Instale as dependências PHP
+composer install
+
+# 3. Configure o arquivo .env
+cp .env.example .env
+php artisan key:generate
+
+# Configure o banco no .env:
+# DB_CONNECTION=mysql
+# DB_HOST=127.0.0.1
+# DB_PORT=3306
+# DB_DATABASE=clinicabase
+# DB_USERNAME=root
+# DB_PASSWORD=
+
+# 4. Execute as migrações e popule o banco com dados iniciais
+php artisan migrate:fresh --seed
+
+# 5. Instale as dependências e compile os assets do site
+npm install
+npm run build
+
+# 6. Inicie o servidor local (ou use o Apache do XAMPP)
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## 🔑 Credenciais Iniciais de Acesso
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Ao rodar `php artisan db:seed`, o seguinte usuário administrador é criado:
 
-## Code of Conduct
+- **URL do Painel:** `http://localhost/admin` (ou `http://127.0.0.1:8000/admin`)
+- **E-mail:** `admin@clinicabase.com.br`
+- **Senha Inicial:** `admin123`
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+*(Recomenda-se alterar a senha no primeiro acesso através da seção Configurações > Usuários).*
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 🧪 Pipeline de Qualidade e Testes Automatizados
 
-## License
+O projeto conta com um pipeline de QA automatizado rigoroso configurado em `composer qa`:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+# Executa Pint (estilo), Larastan (análise estática nível 5) e Pest (testes automatizados)
+composer qa
+```
+
+- **Pint:** Código 100% aderente ao padrão oficial do Laravel.
+- **Larastan (PHPStan Nível 5):** Tipagem estrita e zero erros de análise estática.
+- **Pest PHP:** 26 testes cobrindo todas as 15 rotas de recursos do painel administrativo, autenticação, controle de permissões por role, criptografia de chaves, agendamento com cancelamento por token, cálculo de slots livres e redirecionamentos 301.
+
+---
+
+## 🌐 Deploy na HostGator Turbo (cPanel)
+
+Para implantar na hospedagem compartilhada da HostGator (Plano Turbo), siga o passo a passo documentado em detalhe em [`docs/deploy-hostgator.md`](docs/deploy-hostgator.md):
+
+1. **Configuração de Versão do PHP no cPanel:** Selecione PHP 8.4 ou 8.5 no MultiPHP Manager.
+2. **Estrutura de 2 Pastas:**
+   - Pasta da Aplicação: `~/clinicabase` (todos os arquivos do projeto, exceto a pasta `public`).
+   - Pasta Pública: `~/public_html` (conteúdo da pasta `public` do projeto).
+3. **Edição do `~/public_html/index.php`:**
+   ```php
+   require __DIR__.'/../clinicabase/vendor/autoload.php';
+   $app = require_once __DIR__.'/../clinicabase/bootstrap/app.php';
+   ```
+4. **Verificação Pré-Deploy:**
+   Execute o script de diagnóstico incluído:
+   ```bash
+   php scripts/preflight.php
+   ```
+
+---
+
+## 📄 Licença
+
+Este projeto é desenvolvido para uso comercial exclusivo da Clínica Base. Todos os direitos reservados.
