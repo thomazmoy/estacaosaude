@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\Banners\Schemas;
 
 use App\Enums\PublishStatus;
@@ -15,25 +17,43 @@ class BannerForm
         return $schema
             ->components([
                 TextInput::make('title')
-                    ->default(null),
+                    ->label('Título Principal do Banner')
+                    ->default(null)
+                    ->maxLength(255),
                 TextInput::make('subtitle')
-                    ->default(null),
+                    ->label('Subtítulo / Descrição Curta')
+                    ->default(null)
+                    ->maxLength(255),
                 FileUpload::make('image_desktop')
+                    ->label('Imagem Desktop (Tela Grande)')
                     ->image()
+                    ->disk('public')
+                    ->directory('banners')
                     ->required(),
                 FileUpload::make('image_mobile')
-                    ->image(),
+                    ->label('Imagem Mobile (Celular)')
+                    ->image()
+                    ->disk('public')
+                    ->directory('banners'),
                 TextInput::make('button_text')
-                    ->default(null),
+                    ->label('Texto do Botão de Ação')
+                    ->helperText('Ex: Agendar Agora, Conheça Mais')
+                    ->default(null)
+                    ->maxLength(255),
                 TextInput::make('button_link')
-                    ->default(null),
+                    ->label('Link do Botão (URL ou Rota)')
+                    ->helperText('Ex: /agendamento-online ou https://...')
+                    ->default(null)
+                    ->maxLength(255),
                 TextInput::make('order')
+                    ->label('Ordem de Exibição')
                     ->required()
                     ->numeric()
                     ->default(0),
                 Select::make('status')
+                    ->label('Status de Publicação')
                     ->options(PublishStatus::class)
-                    ->default('published')
+                    ->default(PublishStatus::Published->value)
                     ->required(),
             ]);
     }

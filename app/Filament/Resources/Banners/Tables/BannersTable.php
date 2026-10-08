@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\Banners\Tables;
 
 use Filament\Actions\BulkActionGroup;
@@ -15,28 +17,34 @@ class BannersTable
     {
         return $table
             ->columns([
+                ImageColumn::make('image_desktop')
+                    ->label('Banner Desktop')
+                    ->disk('public'),
                 TextColumn::make('title')
-                    ->searchable(),
+                    ->label('Título')
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('subtitle')
+                    ->label('Subtítulo')
                     ->searchable(),
-                ImageColumn::make('image_desktop'),
-                ImageColumn::make('image_mobile'),
                 TextColumn::make('button_text')
-                    ->searchable(),
-                TextColumn::make('button_link')
-                    ->searchable(),
+                    ->label('Texto do Botão'),
                 TextColumn::make('order')
+                    ->label('Ordem')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('status')
+                    ->label('Status')
                     ->badge()
                     ->searchable(),
                 TextColumn::make('created_at')
-                    ->dateTime()
+                    ->label('Criado em')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->label('Atualizado em')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

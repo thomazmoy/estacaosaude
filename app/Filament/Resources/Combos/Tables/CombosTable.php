@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\Combos\Tables;
 
 use Filament\Actions\BulkActionGroup;
@@ -17,36 +19,47 @@ class CombosTable
         return $table
             ->columns([
                 TextColumn::make('title')
-                    ->searchable(),
+                    ->label('Título do Pacote')
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('slug')
+                    ->label('Slug')
                     ->searchable(),
                 TextColumn::make('price')
-                    ->money()
+                    ->label('Preço Promocional')
+                    ->money('BRL')
                     ->sortable(),
                 TextColumn::make('original_price')
-                    ->money()
+                    ->label('Preço Original')
+                    ->money('BRL')
                     ->sortable(),
-                ImageColumn::make('image_path'),
+                ImageColumn::make('image_path')
+                    ->label('Imagem')
+                    ->disk('public'),
                 TextColumn::make('order')
+                    ->label('Ordem')
                     ->numeric()
                     ->sortable(),
-                TextColumn::make('meta_title')
-                    ->searchable(),
-                ImageColumn::make('og_image'),
-                IconColumn::make('noindex')
-                    ->boolean(),
                 TextColumn::make('status')
+                    ->label('Status')
                     ->badge()
                     ->searchable(),
                 TextColumn::make('published_at')
-                    ->dateTime()
+                    ->label('Publicado em')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable(),
+                IconColumn::make('noindex')
+                    ->label('Sem Indexação')
+                    ->boolean()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')
-                    ->dateTime()
+                    ->label('Criado em')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->label('Atualizado em')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

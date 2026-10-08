@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\ContactMessages\Tables;
 
 use Filament\Actions\BulkActionGroup;
@@ -16,32 +18,34 @@ class ContactMessagesTable
         return $table
             ->columns([
                 TextColumn::make('name')
-                    ->searchable(),
+                    ->label('Nome')
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('email')
-                    ->label('Email address')
+                    ->label('E-mail')
                     ->searchable(),
                 TextColumn::make('phone')
+                    ->label('Telefone')
                     ->searchable(),
                 TextColumn::make('subject')
-                    ->searchable(),
-                TextColumn::make('consent_at')
-                    ->dateTime()
-                    ->sortable(),
-                TextColumn::make('consent_text')
-                    ->searchable(),
-                TextColumn::make('ip_hash')
+                    ->label('Assunto')
                     ->searchable(),
                 IconColumn::make('is_read')
-                    ->boolean(),
-                TextColumn::make('read_at')
-                    ->dateTime()
+                    ->label('Lida')
+                    ->boolean()
                     ->sortable(),
                 TextColumn::make('created_at')
-                    ->dateTime()
+                    ->label('Recebida em')
+                    ->dateTime('d/m/Y H:i')
+                    ->sortable(),
+                TextColumn::make('read_at')
+                    ->label('Lida em')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->label('Atualizada em')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

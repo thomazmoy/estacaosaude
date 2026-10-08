@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\ScheduleExceptions\Tables;
 
 use Filament\Actions\BulkActionGroup;
@@ -14,25 +16,34 @@ class ScheduleExceptionsTable
     {
         return $table
             ->columns([
-                TextColumn::make('professional.id')
-                    ->searchable(),
-                TextColumn::make('starts_at')
-                    ->dateTime()
-                    ->sortable(),
-                TextColumn::make('ends_at')
-                    ->dateTime()
+                TextColumn::make('professional.teamMember.name')
+                    ->label('Profissional')
+                    ->placeholder('Toda a Clínica')
+                    ->searchable()
                     ->sortable(),
                 TextColumn::make('type')
+                    ->label('Tipo')
                     ->badge()
                     ->searchable(),
+                TextColumn::make('starts_at')
+                    ->label('Início')
+                    ->dateTime('d/m/Y H:i')
+                    ->sortable(),
+                TextColumn::make('ends_at')
+                    ->label('Término')
+                    ->dateTime('d/m/Y H:i')
+                    ->sortable(),
                 TextColumn::make('reason')
+                    ->label('Motivo / Justificativa')
                     ->searchable(),
                 TextColumn::make('created_at')
-                    ->dateTime()
+                    ->label('Criado em')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->label('Atualizado em')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

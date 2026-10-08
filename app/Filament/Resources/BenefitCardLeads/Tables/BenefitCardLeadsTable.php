@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\BenefitCardLeads\Tables;
 
 use Filament\Actions\BulkActionGroup;
@@ -14,31 +16,35 @@ class BenefitCardLeadsTable
     {
         return $table
             ->columns([
-                TextColumn::make('plan.title')
-                    ->searchable(),
                 TextColumn::make('name')
-                    ->searchable(),
+                    ->label('Nome')
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('phone')
+                    ->label('Telefone / WhatsApp')
                     ->searchable(),
                 TextColumn::make('email')
-                    ->label('Email address')
+                    ->label('E-mail')
                     ->searchable(),
+                TextColumn::make('plan.title')
+                    ->label('Plano de Interesse')
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('status')
+                    ->label('Status')
                     ->badge()
                     ->searchable(),
                 TextColumn::make('consent_at')
-                    ->dateTime()
+                    ->label('Consentimento em')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable(),
-                TextColumn::make('consent_text')
-                    ->searchable(),
-                TextColumn::make('ip_hash')
-                    ->searchable(),
                 TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->label('Recebido em')
+                    ->dateTime('d/m/Y H:i')
+                    ->sortable(),
                 TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->label('Atualizado em')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

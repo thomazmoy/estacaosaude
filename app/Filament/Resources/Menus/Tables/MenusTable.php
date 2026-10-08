@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\Menus\Tables;
 
 use Filament\Actions\BulkActionGroup;
@@ -14,16 +16,23 @@ class MenusTable
     {
         return $table
             ->columns([
-                TextColumn::make('location')
-                    ->searchable(),
                 TextColumn::make('title')
-                    ->searchable(),
+                    ->label('Título do Menu')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('location')
+                    ->label('Posição / Localização')
+                    ->badge()
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('created_at')
-                    ->dateTime()
+                    ->label('Criado em')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->label('Atualizado em')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\Appointments\Tables;
 
 use Filament\Actions\BulkActionGroup;
@@ -14,43 +16,41 @@ class AppointmentsTable
     {
         return $table
             ->columns([
-                TextColumn::make('professional.id')
-                    ->searchable(),
-                TextColumn::make('bookable_type')
-                    ->searchable(),
-                TextColumn::make('bookable_id')
-                    ->numeric()
+                TextColumn::make('professional.teamMember.name')
+                    ->label('Profissional')
+                    ->searchable()
                     ->sortable(),
+                TextColumn::make('patient_name')
+                    ->label('Paciente')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('patient_phone')
+                    ->label('Telefone')
+                    ->searchable(),
                 TextColumn::make('starts_at')
-                    ->dateTime()
+                    ->label('Início')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable(),
                 TextColumn::make('ends_at')
-                    ->dateTime()
+                    ->label('Término')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable(),
                 TextColumn::make('status')
+                    ->label('Status')
                     ->badge()
                     ->searchable(),
-                TextColumn::make('patient_name')
-                    ->searchable(),
-                TextColumn::make('patient_phone')
-                    ->searchable(),
-                TextColumn::make('patient_email')
-                    ->searchable(),
-                TextColumn::make('cancel_token_hash')
-                    ->searchable(),
-                TextColumn::make('consent_at')
-                    ->dateTime()
-                    ->sortable(),
-                TextColumn::make('consent_text')
-                    ->searchable(),
-                TextColumn::make('ip_hash')
-                    ->searchable(),
+                TextColumn::make('bookable_type')
+                    ->label('Tipo')
+                    ->badge()
+                    ->formatStateUsing(fn ($state): string => $state === 'consultation' ? 'Consulta' : ($state === 'exam' ? 'Exame' : (string) $state)),
                 TextColumn::make('created_at')
-                    ->dateTime()
+                    ->label('Agendado em')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->label('Atualizado em')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

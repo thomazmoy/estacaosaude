@@ -26,14 +26,14 @@ class UsersTable
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('role')
-                    ->label('Perfil')
+                    ->label('Perfil de Acesso')
                     ->badge()
                     ->formatStateUsing(function ($state): string {
                         if ($state instanceof UserRole) {
                             return $state->label();
                         }
 
-                        return $state === 'admin' ? 'Administrador' : 'Editor de Conteúdo';
+                        return $state === 'admin' ? 'Administrador' : ($state === 'editor' ? 'Editor de Conteúdo' : 'Paciente');
                     })
                     ->color(fn ($state): string => ($state === UserRole::Admin || $state === 'admin') ? 'primary' : 'info'),
                 TextColumn::make('created_at')

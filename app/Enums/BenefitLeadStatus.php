@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Enums;
 
-enum BenefitLeadStatus: string
+use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasLabel;
+
+enum BenefitLeadStatus: string implements HasColor, HasLabel
 {
     case New = 'new';
     case Contacted = 'contacted';
@@ -18,6 +21,21 @@ enum BenefitLeadStatus: string
             self::Contacted => 'Em Contato',
             self::Converted => 'Adesão Concluída',
             self::Cancelled => 'Cancelado / Sem Interesse',
+        };
+    }
+
+    public function getLabel(): string
+    {
+        return $this->label();
+    }
+
+    public function getColor(): string
+    {
+        return match ($this) {
+            self::New => 'warning',
+            self::Contacted => 'info',
+            self::Converted => 'success',
+            self::Cancelled => 'danger',
         };
     }
 }

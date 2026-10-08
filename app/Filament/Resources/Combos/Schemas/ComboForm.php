@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\Combos\Schemas;
 
 use App\Enums\PublishStatus;
@@ -18,43 +20,65 @@ class ComboForm
         return $schema
             ->components([
                 TextInput::make('title')
-                    ->required(),
+                    ->label('Título do Pacote / Check-up')
+                    ->required()
+                    ->maxLength(255),
                 TextInput::make('slug')
-                    ->required(),
+                    ->label('Slug / URL Amigável')
+                    ->required()
+                    ->maxLength(255),
                 Textarea::make('summary')
+                    ->label('Breve Resumo')
                     ->default(null)
                     ->columnSpanFull(),
                 Textarea::make('content')
+                    ->label('Descrição Detalhada')
                     ->default(null)
                     ->columnSpanFull(),
                 TextInput::make('price')
+                    ->label('Preço Promocional')
                     ->numeric()
                     ->default(null)
-                    ->prefix('$'),
+                    ->prefix('R$'),
                 TextInput::make('original_price')
+                    ->label('Preço Original (Sem Desconto)')
                     ->numeric()
                     ->default(null)
-                    ->prefix('$'),
+                    ->prefix('R$'),
                 FileUpload::make('image_path')
-                    ->image(),
+                    ->label('Foto / Imagem')
+                    ->image()
+                    ->disk('public')
+                    ->directory('combos'),
                 TextInput::make('order')
+                    ->label('Ordem de Exibição')
                     ->required()
                     ->numeric()
                     ->default(0),
                 TextInput::make('meta_title')
-                    ->default(null),
+                    ->label('Título para SEO (Meta Title)')
+                    ->default(null)
+                    ->maxLength(255),
                 Textarea::make('meta_description')
+                    ->label('Descrição para SEO (Meta Description)')
                     ->default(null)
                     ->columnSpanFull(),
                 FileUpload::make('og_image')
-                    ->image(),
+                    ->label('Imagem Social (Open Graph)')
+                    ->image()
+                    ->disk('public')
+                    ->directory('seo'),
                 Toggle::make('noindex')
+                    ->label('Ocultar dos Buscadores (noindex)')
+                    ->default(false)
                     ->required(),
                 Select::make('status')
+                    ->label('Status de Publicação')
                     ->options(PublishStatus::class)
-                    ->default('published')
+                    ->default(PublishStatus::Published->value)
                     ->required(),
-                DateTimePicker::make('published_at'),
+                DateTimePicker::make('published_at')
+                    ->label('Data de Publicação'),
             ]);
     }
 }

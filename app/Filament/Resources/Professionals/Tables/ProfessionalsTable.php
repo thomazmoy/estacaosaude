@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\Professionals\Tables;
 
 use Filament\Actions\BulkActionGroup;
@@ -16,29 +18,40 @@ class ProfessionalsTable
         return $table
             ->columns([
                 TextColumn::make('teamMember.name')
+                    ->label('Profissional')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('teamMember.role_title')
+                    ->label('Especialidade')
                     ->searchable(),
                 TextColumn::make('slot_minutes')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('buffer_minutes')
+                    ->label('Duração (min)')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('min_notice_hours')
+                    ->label('Antecedência Mínima (h)')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('max_days_ahead')
+                    ->label('Limite Futuro (dias)')
                     ->numeric()
                     ->sortable(),
                 IconColumn::make('accepts_online')
-                    ->boolean(),
+                    ->label('Online')
+                    ->boolean()
+                    ->sortable(),
                 IconColumn::make('is_active')
-                    ->boolean(),
+                    ->label('Ativo')
+                    ->boolean()
+                    ->sortable(),
                 TextColumn::make('created_at')
-                    ->dateTime()
+                    ->label('Criado em')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->label('Atualizado em')
+                    ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\ContactMessages\Schemas;
 
 use Filament\Forms\Components\DateTimePicker;
@@ -15,28 +17,44 @@ class ContactMessageForm
         return $schema
             ->components([
                 TextInput::make('name')
-                    ->required(),
+                    ->label('Nome do Remetente')
+                    ->required()
+                    ->maxLength(255),
                 TextInput::make('email')
-                    ->label('Email address')
+                    ->label('E-mail')
                     ->email()
-                    ->required(),
+                    ->required()
+                    ->maxLength(255),
                 TextInput::make('phone')
+                    ->label('Telefone / WhatsApp')
                     ->tel()
-                    ->default(null),
+                    ->default(null)
+                    ->maxLength(50),
                 TextInput::make('subject')
-                    ->default(null),
+                    ->label('Assunto da Mensagem')
+                    ->default(null)
+                    ->maxLength(255),
                 Textarea::make('message')
+                    ->label('Conteúdo da Mensagem')
                     ->required()
                     ->columnSpanFull(),
+                Toggle::make('is_read')
+                    ->label('Mensagem Marcada como Lida')
+                    ->required(),
+                DateTimePicker::make('read_at')
+                    ->label('Data e Hora de Leitura'),
                 DateTimePicker::make('consent_at')
+                    ->label('Data de Consentimento LGPD')
                     ->required(),
                 TextInput::make('consent_text')
-                    ->required(),
+                    ->label('Termo de Consentimento Aceito')
+                    ->required()
+                    ->maxLength(255),
                 TextInput::make('ip_hash')
-                    ->required(),
-                Toggle::make('is_read')
-                    ->required(),
-                DateTimePicker::make('read_at'),
+                    ->label('Hash do IP (Anonimizado)')
+                    ->disabled()
+                    ->required()
+                    ->maxLength(64),
             ]);
     }
 }

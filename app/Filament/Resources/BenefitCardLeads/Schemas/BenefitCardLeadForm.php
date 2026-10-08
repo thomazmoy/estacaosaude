@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\BenefitCardLeads\Schemas;
 
 use App\Enums\BenefitLeadStatus;
@@ -16,30 +18,44 @@ class BenefitCardLeadForm
         return $schema
             ->components([
                 Select::make('plan_id')
+                    ->label('Plano de Interesse')
                     ->relationship('plan', 'title')
                     ->default(null),
                 TextInput::make('name')
-                    ->required(),
+                    ->label('Nome do Interessado')
+                    ->required()
+                    ->maxLength(255),
                 TextInput::make('phone')
+                    ->label('Telefone / WhatsApp')
                     ->tel()
-                    ->required(),
+                    ->required()
+                    ->maxLength(50),
                 TextInput::make('email')
-                    ->label('Email address')
+                    ->label('E-mail')
                     ->email()
-                    ->default(null),
+                    ->default(null)
+                    ->maxLength(255),
                 Textarea::make('message')
+                    ->label('Mensagem / Observação')
                     ->default(null)
                     ->columnSpanFull(),
                 Select::make('status')
+                    ->label('Status do Lead')
                     ->options(BenefitLeadStatus::class)
-                    ->default('new')
+                    ->default(BenefitLeadStatus::New->value)
                     ->required(),
                 DateTimePicker::make('consent_at')
+                    ->label('Data do Consentimento LGPD')
                     ->required(),
                 TextInput::make('consent_text')
-                    ->required(),
+                    ->label('Termo de Consentimento Aceito')
+                    ->required()
+                    ->maxLength(255),
                 TextInput::make('ip_hash')
-                    ->required(),
+                    ->label('Hash do IP (Anonimizado)')
+                    ->disabled()
+                    ->required()
+                    ->maxLength(64),
             ]);
     }
 }
