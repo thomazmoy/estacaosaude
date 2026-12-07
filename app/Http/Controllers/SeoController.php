@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Models\ClinicUnit;
+use App\Models\SiteSetting;
 use App\Models\Slug;
 use Illuminate\Http\Response;
 
@@ -11,6 +13,8 @@ class SeoController extends Controller
 {
     public function sitemap(): Response
     {
+        $settings = SiteSetting::first();
+
         $staticPaths = [
             '',
             'sobre',
@@ -21,11 +25,26 @@ class SeoController extends Controller
             'blog',
             'cartao-de-beneficios',
             'contato',
-            'agendamento-online',
         ];
+
+        if ($settings->online_booking_enabled ?? true) {
+            $staticPaths[] = 'agendamento-online';
+        }
+
+        if (ClinicUnit::shouldDisplayOnSite($settings)) {
+            $staticPaths[] = 'unidades';
+        }
 
         $dynamicSlugs = Slug::where('is_active', true)->pluck('path')->all();
         $allPaths = array_unique(array_merge($staticPaths, $dynamicSlugs));
+
+        if (! ($settings->online_booking_enabled ?? true)) {
+            $allPaths = array_values(array_filter($allPaths, fn ($p) => trim((string) $p, '/') !== 'agendamento-online'));
+        }
+
+        if (! ClinicUnit::shouldDisplayOnSite($settings)) {
+            $allPaths = array_values(array_filter($allPaths, fn ($p) => ! in_array(trim((string) $p, '/'), ['unidades', 'unidade']) && ! str_starts_with(trim((string) $p, '/'), 'unidades/') && ! str_starts_with(trim((string) $p, '/'), 'unidade/')));
+        }
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>'.PHP_EOL;
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'.PHP_EOL;

@@ -23,11 +23,13 @@ class ConsultationResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHeart;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Conteúdo Institucional';
+    protected static string|UnitEnum|null $navigationGroup = 'Serviços & Procedimentos';
+
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $navigationLabel = 'Consultas Médicas';
 
-    protected static ?string $modelLabel = 'Consulta';
+    protected static ?string $modelLabel = 'Consulta Médica';
 
     protected static ?string $pluralModelLabel = 'Consultas Médicas';
 

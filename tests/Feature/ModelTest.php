@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 use App\Enums\AppointmentStatus;
 use App\Enums\PublishStatus;
-use App\Enums\UserRole;
 use App\Models\Appointment;
+use App\Models\BenefitCardPlan;
 use App\Models\Combo;
 use App\Models\Consultation;
 use App\Models\Exam;
@@ -21,9 +21,7 @@ use Filament\Panel;
 use Illuminate\Support\Facades\DB;
 
 test('usuário admin tem acesso ao painel do filament', function () {
-    $admin = User::factory()->create([
-        'role' => UserRole::Admin,
-    ]);
+    $admin = User::factory()->admin()->create();
 
     $panel = mock(Panel::class);
     $panel->shouldReceive('getId')->andReturn('admin');
@@ -32,14 +30,11 @@ test('usuário admin tem acesso ao painel do filament', function () {
 });
 
 test('usuário paciente ou comum não tem acesso ao painel administrativo', function () {
-    $user = User::factory()->create([
-        'role' => UserRole::Patient,
-    ]);
+    $user = User::factory()->withoutRole()->create();
 
     $panel = mock(Panel::class);
     $panel->shouldReceive('getId')->andReturn('admin');
 
-    // Apenas Admin e Editor têm acesso
     expect($user->canAccessPanel($panel))->toBeFalse();
 });
 
@@ -170,4 +165,23 @@ test('profissional possui regras de agenda e pode ser agendado', function () {
 
     expect($appointment->id)->toBeGreaterThan(0);
     expect($appointment->status)->toBe(AppointmentStatus::Confirmed);
+});
+
+test('apenas um plano de benefício pode ser marcado como mais popular', function () {
+    $planA = BenefitCardPlan::create([
+        'title' => 'Plano Teste A',
+        'slug' => 'cartao-de-beneficios/plano-teste-a',
+        'monthly_price' => 20.00,
+        'is_popular' => true,
+    ]);
+
+    $planB = BenefitCardPlan::create([
+        'title' => 'Plano Teste B',
+        'slug' => 'cartao-de-beneficios/plano-teste-b',
+        'monthly_price' => 40.00,
+        'is_popular' => true,
+    ]);
+
+    expect($planB->fresh()->is_popular)->toBeTrue();
+    expect($planA->fresh()->is_popular)->toBeFalse();
 });

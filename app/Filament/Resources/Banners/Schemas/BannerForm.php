@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Banners\Schemas;
 
-use App\Enums\PublishStatus;
+use App\Models\Banner;
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
@@ -35,25 +34,13 @@ class BannerForm
                     ->image()
                     ->disk('public')
                     ->directory('banners'),
-                TextInput::make('button_text')
-                    ->label('Texto do Botão de Ação')
-                    ->helperText('Ex: Agendar Agora, Conheça Mais')
-                    ->default(null)
-                    ->maxLength(255),
-                TextInput::make('button_link')
-                    ->label('Link do Botão (URL ou Rota)')
-                    ->helperText('Ex: /agendamento-online ou https://...')
-                    ->default(null)
-                    ->maxLength(255),
                 TextInput::make('order')
                     ->label('Ordem de Exibição')
-                    ->required()
+                    ->helperText('Ordem sequencial automática na lista de banners.')
                     ->numeric()
-                    ->default(0),
-                Select::make('status')
-                    ->label('Status de Publicação')
-                    ->options(PublishStatus::class)
-                    ->default(PublishStatus::Published->value)
+                    ->default(fn () => ((int) Banner::max('order')) + 1)
+                    ->disabled()
+                    ->dehydrated()
                     ->required(),
             ]);
     }

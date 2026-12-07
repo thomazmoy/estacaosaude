@@ -30,6 +30,10 @@ class ContactMessagesTable
                 TextColumn::make('subject')
                     ->label('Assunto')
                     ->searchable(),
+                TextColumn::make('status')
+                    ->label('Status')
+                    ->badge()
+                    ->sortable(),
                 IconColumn::make('is_read')
                     ->label('Lida')
                     ->boolean()

@@ -18,4 +18,14 @@ class Menu extends Model
     {
         return $this->hasMany(MenuItem::class)->whereNull('parent_id')->orderBy('order');
     }
+
+    public function rootItems(): HasMany
+    {
+        return $this->hasMany(MenuItem::class)->whereNull('parent_id')->orderBy('order');
+    }
+
+    public function allItems(): HasMany
+    {
+        return $this->hasMany(MenuItem::class)->orderBy('order');
+    }
 }

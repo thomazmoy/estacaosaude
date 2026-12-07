@@ -55,6 +55,13 @@ Construído com componentes Blade limpos e estilizado com **Tailwind CSS v4** co
 - **Sitemap XML Dinâmico (`/sitemap.xml`) e Robots.txt (`/robots.txt`):** Indexação otimizada e blindagem das rotas administrativas.
 - **Banner de Cookies & LGPD:** Notificação de consentimento no rodapé e registro de hash de IP e timestamp nos formulários de envio.
 
+### 5. Módulo Financeiro Multiunidade Completo
+- **Precisão Monetária & Livro-Caixa Imutável:** Valores armazenados em centavos inteiros (`Money` + `MoneyCast`), snapshot de preços em atendimentos e livro-caixa único (`financial_transactions`) onde correções ocorrem exclusivamente por estorno.
+- **Isolamento Estrito por Unidade (`BelongsToClinicUnit`):** Caixas físicos, contas bancárias, títulos e relatórios segregados por unidade; apenas o Superadministrador acessa visão consolidada.
+- **Contas a Receber, Sinal Opcional e Caixa Diário:** Baixas totais/parciais com `lockForUpdate`, parcelamento sem perda de centavos, controle opcional de sinal de agendamento (24h de reserva e reembolso integral com ≥ 24h), frente de caixa de balcão com abertura, sangria, suprimento e conferência de fechamento.
+- **Convênios, Comissões Médicas e Cartão de Benefícios:** Lotes internos de faturamento de convênios com glosas/recursos e coparticipação separada (`-COP`), repasse médico em regime de caixa (percentual ou fixo) gerando conta a pagar, e assinaturas recorrentes do clube com desconto automático no agendamento.
+- **DRE Gerencial, Exportações, Recibos e Auditoria LGPD:** Dashboard de KPIs (inadimplência, ticket médio e impacto de no-show), DRE exportável em PDF (`barryvdh/laravel-dompdf`) e Excel (`maatwebsite/excel`), recibo do paciente imprimível/PDF com CPF mascarado e envio por fila `database`, cobrança amigável via `wa.me`/e-mail sem expor dados clínicos, e trilha de auditoria imutável (`financial_audit_logs`).
+
 ---
 
 ## 💻 Requisitos do Ambiente

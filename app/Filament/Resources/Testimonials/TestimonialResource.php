@@ -25,6 +25,8 @@ class TestimonialResource extends Resource
 
     protected static string|UnitEnum|null $navigationGroup = 'Conteúdo Institucional';
 
+    protected static ?int $navigationSort = 4;
+
     protected static ?string $navigationLabel = 'Depoimentos';
 
     protected static ?string $modelLabel = 'Depoimento';

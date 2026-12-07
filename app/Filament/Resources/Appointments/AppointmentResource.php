@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Appointments;
 
+use App\Enums\AppointmentStatus;
 use App\Filament\Resources\Appointments\Pages\CreateAppointment;
 use App\Filament\Resources\Appointments\Pages\EditAppointment;
 use App\Filament\Resources\Appointments\Pages\ListAppointments;
@@ -23,9 +24,23 @@ class AppointmentResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendar;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Clínica & Agenda';
+    protected static string|UnitEnum|null $navigationGroup = 'Gestão Clínica & Atendimento';
+
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $navigationLabel = 'Agendamentos';
+
+    public static function getNavigationBadge(): ?string
+    {
+        $count = Appointment::where('status', AppointmentStatus::Pending)->count();
+
+        return $count > 0 ? (string) $count : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'warning';
+    }
 
     protected static ?string $modelLabel = 'Agendamento';
 

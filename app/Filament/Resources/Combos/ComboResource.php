@@ -23,13 +23,15 @@ class ComboResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedSparkles;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Conteúdo Institucional';
+    protected static string|UnitEnum|null $navigationGroup = 'Serviços & Procedimentos';
 
-    protected static ?string $navigationLabel = 'Combos & Check-ups';
+    protected static ?int $navigationSort = 4;
 
-    protected static ?string $modelLabel = 'Combo';
+    protected static ?string $navigationLabel = 'Combos Promocionais';
 
-    protected static ?string $pluralModelLabel = 'Combos & Check-ups';
+    protected static ?string $modelLabel = 'Combo Promocional';
+
+    protected static ?string $pluralModelLabel = 'Combos Promocionais';
 
     protected static ?string $recordTitleAttribute = 'title';
 

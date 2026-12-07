@@ -23,7 +23,9 @@ class UserResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Configurações';
+    protected static string|UnitEnum|null $navigationGroup = 'Configurações & Acessos';
+
+    protected static ?int $navigationSort = 2;
 
     protected static ?string $navigationLabel = 'Usuários';
 

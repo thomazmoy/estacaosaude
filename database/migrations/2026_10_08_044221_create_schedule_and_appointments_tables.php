@@ -56,7 +56,7 @@ return new class extends Migration
 
         Schema::create('appointments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('professional_id')->constrained('professionals');
+            $table->foreignId('professional_id')->nullable()->constrained('professionals')->nullOnDelete();
             $table->string('bookable_type');
             $table->unsignedBigInteger('bookable_id');
             $table->dateTime('starts_at')->index();

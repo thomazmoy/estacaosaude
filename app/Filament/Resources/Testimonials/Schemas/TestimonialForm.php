@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Testimonials\Schemas;
 
-use App\Enums\PublishStatus;
+use App\Models\Testimonial;
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
@@ -44,13 +43,11 @@ class TestimonialForm
                     ->default(5),
                 TextInput::make('order')
                     ->label('Ordem de Exibição')
-                    ->required()
+                    ->helperText('Ordem sequencial automática na lista de depoimentos no site.')
                     ->numeric()
-                    ->default(0),
-                Select::make('status')
-                    ->label('Status de Publicação')
-                    ->options(PublishStatus::class)
-                    ->default(PublishStatus::Published->value)
+                    ->default(fn () => ((int) Testimonial::max('order')) + 1)
+                    ->disabled()
+                    ->dehydrated()
                     ->required(),
             ]);
     }

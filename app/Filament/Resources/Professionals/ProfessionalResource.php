@@ -23,7 +23,9 @@ class ProfessionalResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserGroup;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Clínica & Agenda';
+    protected static string|UnitEnum|null $navigationGroup = 'Gestão Clínica & Atendimento';
+
+    protected static ?int $navigationSort = 4;
 
     protected static ?string $navigationLabel = 'Profissionais & Horários';
 

@@ -18,6 +18,8 @@ class BenefitCardPlan extends Model
         'slug',
         'summary',
         'monthly_price',
+        'annual_price',
+        'is_popular',
         'benefits_list',
         'rules_content',
         'order',
@@ -32,6 +34,8 @@ class BenefitCardPlan extends Model
     {
         return [
             'monthly_price' => 'decimal:2',
+            'annual_price' => 'decimal:2',
+            'is_popular' => 'boolean',
             'benefits_list' => 'array',
             'order' => 'integer',
             'status' => PublishStatus::class,
@@ -39,8 +43,22 @@ class BenefitCardPlan extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::saving(function (self $plan) {
+            if ($plan->is_popular) {
+                static::where('id', '!=', $plan->id ?? 0)->update(['is_popular' => false]);
+            }
+        });
+    }
+
     public function leads(): HasMany
     {
         return $this->hasMany(BenefitCardLead::class, 'plan_id');
+    }
+
+    public function subscriptions(): HasMany
+    {
+        return $this->hasMany(BenefitCardSubscription::class, 'benefit_card_plan_id');
     }
 }

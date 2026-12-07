@@ -23,13 +23,15 @@ class ExamResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentCheck;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Conteúdo Institucional';
+    protected static string|UnitEnum|null $navigationGroup = 'Serviços & Procedimentos';
 
-    protected static ?string $navigationLabel = 'Exames';
+    protected static ?int $navigationSort = 3;
 
-    protected static ?string $modelLabel = 'Exame';
+    protected static ?string $navigationLabel = 'Exames Médicos';
 
-    protected static ?string $pluralModelLabel = 'Exames Diagnósticos';
+    protected static ?string $modelLabel = 'Exame Médico';
+
+    protected static ?string $pluralModelLabel = 'Exames Médicos';
 
     protected static ?string $recordTitleAttribute = 'title';
 

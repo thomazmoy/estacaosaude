@@ -4,12 +4,10 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Menus;
 
-use App\Filament\Resources\Menus\Pages\CreateMenu;
-use App\Filament\Resources\Menus\Pages\EditMenu;
 use App\Filament\Resources\Menus\Pages\ListMenus;
 use App\Filament\Resources\Menus\Schemas\MenuForm;
 use App\Filament\Resources\Menus\Tables\MenusTable;
-use App\Models\Menu;
+use App\Models\MenuItem;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -19,19 +17,21 @@ use UnitEnum;
 
 class MenuResource extends Resource
 {
-    protected static ?string $model = Menu::class;
+    protected static ?string $model = MenuItem::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBars3;
 
     protected static string|UnitEnum|null $navigationGroup = 'Conteúdo Institucional';
 
+    protected static ?int $navigationSort = 6;
+
     protected static ?string $navigationLabel = 'Menus de Navegação';
 
-    protected static ?string $modelLabel = 'Menu';
+    protected static ?string $modelLabel = 'Item de Menu';
 
     protected static ?string $pluralModelLabel = 'Menus de Navegação';
 
-    protected static ?string $recordTitleAttribute = 'title';
+    protected static ?string $recordTitleAttribute = 'label';
 
     public static function form(Schema $schema): Schema
     {
@@ -54,8 +54,6 @@ class MenuResource extends Resource
     {
         return [
             'index' => ListMenus::route('/'),
-            'create' => CreateMenu::route('/create'),
-            'edit' => EditMenu::route('/{record}/edit'),
         ];
     }
 }

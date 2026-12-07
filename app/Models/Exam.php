@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Enums\PublishStatus;
 use App\Models\Concerns\HasSlug;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Exam extends Model
 {
@@ -14,11 +15,17 @@ class Exam extends Model
 
     protected $fillable = [
         'title',
+        'specialty',
         'slug',
         'summary',
         'content',
         'preparation',
         'price',
+        'deposit_amount',
+        'convenio_price',
+        'benefit_card_price',
+        'show_price',
+        'original_price',
         'image_path',
         'order',
         'meta_title',
@@ -29,10 +36,27 @@ class Exam extends Model
         'published_at',
     ];
 
+    protected static function booted(): void
+    {
+        static::saving(function (self $exam): void {
+            if (filled($exam->specialty)) {
+                $name = trim((string) $exam->specialty);
+                MedicalSpecialty::firstOrCreate(
+                    ['name' => $name],
+                    ['slug' => Str::slug($name)]
+                );
+            }
+        });
+    }
+
     protected function casts(): array
     {
         return [
             'price' => 'decimal:2',
+            'convenio_price' => 'decimal:2',
+            'benefit_card_price' => 'decimal:2',
+            'show_price' => 'boolean',
+            'original_price' => 'decimal:2',
             'order' => 'integer',
             'noindex' => 'boolean',
             'status' => PublishStatus::class,

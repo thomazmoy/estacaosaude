@@ -77,11 +77,18 @@ No cPanel, em **Tarefas Cron**, adicione duas tarefas:
    ```bash
    * * * * * cd /home/usuario/clinicabase && /usr/local/bin/ea-php84 artisan schedule:run >> /dev/null 2>&1
    ```
+   O `schedule:run` dispara automaticamente todas as rotinas programadas em `routes/console.php`:
+   - `professionals:deactivate-expired` (a cada 5 min): desativa agendamento online de disponibilidades expiradas.
+   - `finance:expire-deposits` (a cada 5 min): cancela reservas particulares com sinal não pago após o prazo limite.
+   - `finance:generate-recurrent-payables` (diariamente às `01:00`): gera títulos recorrentes de contas a pagar.
+   - `finance:process-subscriptions` (diariamente às `02:00`): emite mensalidades do Cartão de Benefícios e suspende contratos inadimplentes após o prazo de carência.
+   - `finance:send-billing-reminders` (diariamente às `08:30`): enfileira lembretes de vencimento (`D-1`) e avisos de atraso (`D+3`) por e-mail.
 
 2. **Processamento de Filas (A cada 5 minutos, parando quando vazia):**
    ```bash
    */5 * * * * cd /home/usuario/clinicabase && /usr/local/bin/ea-php84 artisan queue:work --stop-when-empty >> /dev/null 2>&1
    ```
+   Processa o envio assíncrono (`QUEUE_CONNECTION=database`) de recibos em PDF anexados (`PaymentReceiptMail`) e lembretes de cobrança (`ReceivableReminderMail`) sem depender de daemons contínuos ou Supervisor.
 
 ---
 

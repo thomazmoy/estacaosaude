@@ -23,11 +23,13 @@ class BenefitCardPlanResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCreditCard;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Conteúdo Institucional';
+    protected static string|UnitEnum|null $navigationGroup = 'Cartão de Benefícios';
+
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $navigationLabel = 'Planos do Cartão';
 
-    protected static ?string $modelLabel = 'Plano de Benefícios';
+    protected static ?string $modelLabel = 'Plano do Cartão de Benefícios';
 
     protected static ?string $pluralModelLabel = 'Planos do Cartão de Benefícios';
 

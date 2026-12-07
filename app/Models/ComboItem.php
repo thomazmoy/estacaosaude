@@ -28,4 +28,41 @@ class ComboItem extends Model
     {
         return $this->belongsTo(Combo::class);
     }
+
+    public function consultation(): BelongsTo
+    {
+        return $this->belongsTo(Consultation::class, 'item_id');
+    }
+
+    public function exam(): BelongsTo
+    {
+        return $this->belongsTo(Exam::class, 'item_id');
+    }
+
+    public function getDisplayTitleAttribute(): string
+    {
+        if (filled($this->custom_title)) {
+            return $this->custom_title;
+        }
+
+        if ($this->item_type === 'consultation' && $this->item_id) {
+            $consultation = Consultation::find($this->item_id);
+            if ($consultation) {
+                return 'Consulta com '.$consultation->title;
+            }
+        }
+
+        if ($this->item_type === 'exam' && $this->item_id) {
+            $exam = Exam::find($this->item_id);
+            if ($exam) {
+                return $exam->title;
+            }
+        }
+
+        return match ($this->item_type) {
+            'consultation' => 'Consulta Médica Especializada',
+            'exam' => 'Exame Diagnóstico',
+            default => 'Procedimento Clínico',
+        };
+    }
 }

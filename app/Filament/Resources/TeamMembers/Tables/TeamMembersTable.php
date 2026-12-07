@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\TeamMembers\Tables;
 
+use App\Models\MedicalSpecialty;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class TeamMembersTable
@@ -17,7 +19,13 @@ class TeamMembersTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->reorderable('order')
+            ->defaultSort('order')
             ->columns([
+                TextColumn::make('order')
+                    ->label('Ordem')
+                    ->numeric()
+                    ->sortable(),
                 ImageColumn::make('photo_path')
                     ->label('Foto')
                     ->circular()
@@ -27,33 +35,20 @@ class TeamMembersTable
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('role_title')
-                    ->label('Especialidade / Cargo')
+                    ->label('Especialidade')
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('registration_number')
                     ->label('CRM / Registro')
                     ->searchable(),
-                TextColumn::make('order')
-                    ->label('Ordem')
-                    ->numeric()
-                    ->sortable(),
-                IconColumn::make('is_active')
+                ToggleColumn::make('is_active')
                     ->label('Ativo')
-                    ->boolean()
                     ->sortable(),
-                TextColumn::make('created_at')
-                    ->label('Criado em')
-                    ->dateTime('d/m/Y H:i')
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->label('Atualizado em')
-                    ->dateTime('d/m/Y H:i')
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                SelectFilter::make('role_title')
+                    ->label('Filtrar por Especialidade')
+                    ->options(fn () => MedicalSpecialty::orderBy('name')->pluck('name', 'name')->toArray()),
             ])
             ->recordActions([
                 EditAction::make(),

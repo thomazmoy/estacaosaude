@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Enums\UserRole;
 use App\Models\User;
 use App\Policies\UserPolicy;
 
@@ -19,9 +18,7 @@ test('página de login do painel administrativo carrega com sucesso', function (
 });
 
 test('usuário admin autenticado consegue acessar o dashboard do painel', function () {
-    $admin = User::factory()->create([
-        'role' => UserRole::Admin,
-    ]);
+    $admin = User::factory()->admin()->create();
 
     $this->actingAs($admin)
         ->get('/admin')
@@ -29,9 +26,7 @@ test('usuário admin autenticado consegue acessar o dashboard do painel', functi
 });
 
 test('usuário admin autenticado consegue acessar a listagem de usuários', function () {
-    $admin = User::factory()->create([
-        'role' => UserRole::Admin,
-    ]);
+    $admin = User::factory()->admin()->create();
 
     $this->actingAs($admin)
         ->get('/admin/users')
@@ -39,9 +34,7 @@ test('usuário admin autenticado consegue acessar a listagem de usuários', func
 });
 
 test('usuário admin autenticado consegue acessar a página de configurações do site', function () {
-    $admin = User::factory()->create([
-        'role' => UserRole::Admin,
-    ]);
+    $admin = User::factory()->admin()->create();
 
     $this->actingAs($admin)
         ->get('/admin/manage-site-settings')
@@ -49,9 +42,7 @@ test('usuário admin autenticado consegue acessar a página de configurações d
 });
 
 test('usuário editor autenticado não tem permissão para acessar as configurações do site', function () {
-    $editor = User::factory()->create([
-        'role' => UserRole::Editor,
-    ]);
+    $editor = User::factory()->editor()->create();
 
     $this->actingAs($editor)
         ->get('/admin/manage-site-settings')
@@ -59,12 +50,8 @@ test('usuário editor autenticado não tem permissão para acessar as configura�
 });
 
 test('user policy impede usuário de excluir a si próprio', function () {
-    $admin = User::factory()->create([
-        'role' => UserRole::Admin,
-    ]);
-    $other = User::factory()->create([
-        'role' => UserRole::Editor,
-    ]);
+    $admin = User::factory()->admin()->create();
+    $other = User::factory()->editor()->create();
 
     $policy = new UserPolicy;
 
@@ -76,19 +63,20 @@ test('user policy impede usuário de excluir a si próprio', function () {
 });
 
 test('usuário admin autenticado consegue acessar todas as seções de conteúdo e agenda', function () {
-    $admin = User::factory()->create([
-        'role' => UserRole::Admin,
-    ]);
+    $admin = User::factory()->admin()->create();
 
     $routes = [
         '/admin/pages',
         '/admin/consultations',
         '/admin/exams',
+        '/admin/therapies',
+        '/admin/dentistries',
         '/admin/combos',
+        '/admin/blog-posts',
         '/admin/team-members',
         '/admin/testimonials',
         '/admin/banners',
-        '/admin/partners',
+        '/admin/convenios',
         '/admin/menus',
         '/admin/benefit-card-plans',
         '/admin/benefit-card-leads',
@@ -103,4 +91,12 @@ test('usuário admin autenticado consegue acessar todas as seções de conteúdo
             ->get($route)
             ->assertSuccessful();
     }
+});
+
+test('usuário admin autenticado consegue acessar a criação de agendamentos no painel', function () {
+    $admin = User::factory()->admin()->create();
+
+    $this->actingAs($admin)
+        ->get('/admin/appointments/create')
+        ->assertSuccessful();
 });

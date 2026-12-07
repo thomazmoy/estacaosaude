@@ -10,11 +10,11 @@ use App\Models\Banner;
 use App\Models\BenefitCardPlan;
 use App\Models\Combo;
 use App\Models\Consultation;
+use App\Models\Convenio;
 use App\Models\Exam;
 use App\Models\Menu;
 use App\Models\MenuItem;
 use App\Models\Page;
-use App\Models\Partner;
 use App\Models\Professional;
 use App\Models\ScheduleRule;
 use App\Models\SiteSetting;
@@ -80,9 +80,18 @@ class DatabaseSeeder extends Seeder
             [
                 'title' => 'Sobre Nós',
                 'slug' => 'sobre',
-                'content' => 'A Clínica Base nasceu com a missão de democratizar o acesso à saúde de qualidade, combinando profissionais qualificados, tecnologia diagnóstica de ponta e acolhimento em cada etapa do atendimento.',
-                'meta_title' => 'Sobre a Clínica Base | Nossa História e Missão',
-                'meta_description' => 'Conheça a história, a equipe e os valores que tornam a Clínica Base referência em cuidado médico integral.',
+                'content' => 'A Clínica Estação Saúde nasceu com a missão de transformar o acesso à saúde no Pará, oferecendo medicina humanizada, diagnósticos precisos e atendimento acolhedor sem filas ou mensalidades abusivas. Com infraestrutura moderna, corpo clínico multidisciplinar e tecnologia diagnóstica avançada, proporcionamos cuidado integral para toda a família em nossas unidades e também por telemedicina.',
+                'image_path' => 'banners/RZ5eRhtaNvmk9gReIbfOJMLHUwukPhqTRlWxXqVn.webp',
+                'gallery' => [
+                    'banners/RZ5eRhtaNvmk9gReIbfOJMLHUwukPhqTRlWxXqVn.webp',
+                    'banners/dF9eJgHfhlOMpW45o178hhTLnNDBR2IrN8EQsP3T.webp',
+                    'banners/TrrF7tN8QrseDMrZgJxL7z4Ka9sMaXPidl7ks9P4.webp',
+                    'banners/N2XaKhM3U0LXIS3tJbOnVDRHwuYZbbvkMsYaKJdY.webp',
+                    'banners/avvJ8TF3V76z5R1iBMMV2E4KI4l5KCVFAJTm6vqF.webp',
+                    'banners/NwJgfKRIWACsiwduRPg6bZxDdbYewt1mxE6RM3BB.webp',
+                ],
+                'meta_title' => 'Sobre a Clínica Estação Saúde | Nossa História, Estrutura e Missão',
+                'meta_description' => 'Conheça a história, a equipe e os valores que tornam a Estação Saúde referência em cuidado médico integral.',
             ],
             [
                 'title' => 'Consultas Médicas',
@@ -92,17 +101,17 @@ class DatabaseSeeder extends Seeder
                 'meta_description' => 'Consulte nossa lista de especialidades médicas disponíveis para agendamento presencial e telemedicina.',
             ],
             [
-                'title' => 'Exames Diagnósticos',
+                'title' => 'Exames Médicos',
                 'slug' => 'exames',
                 'content' => 'Parque tecnológico próprio com exames de análises clínicas, ultrassonografia, cardiologia e imagem com laudos rápidos.',
-                'meta_title' => 'Exames Laboratoriais e de Imagem | Clínica Base',
+                'meta_title' => 'Exames Médicos e Laboratoriais | Clínica Base',
                 'meta_description' => 'Confira os exames disponíveis, preparos necessários e prazos para entrega de laudos na Clínica Base.',
             ],
             [
-                'title' => 'Combos e Check-ups',
+                'title' => 'Combos Promocionais',
                 'slug' => 'combos',
                 'content' => 'Pacotes preventivos inteligentes pensados para cada fase da sua vida com valores acessíveis e praticidade.',
-                'meta_title' => 'Check-ups e Combos de Saúde | Clínica Base',
+                'meta_title' => 'Combos Promocionais e Check-ups | Clínica Base',
                 'meta_description' => 'Pacotes completos de consultas e exames para prevenção da saúde feminina, masculina e infantil.',
             ],
             [
@@ -113,17 +122,17 @@ class DatabaseSeeder extends Seeder
                 'meta_description' => 'Sistema de agendamento online em tempo real. Escolha data, hora e confirme sua consulta em segundos.',
             ],
             [
-                'title' => 'Corpo Clínico',
+                'title' => 'Equipe Médica',
                 'slug' => 'equipe',
                 'content' => 'Nossa equipe médica é formada por especialistas titulados, dedicados ao cuidado atento e individualizado.',
-                'meta_title' => 'Nossa Equipe de Médicos e Especialistas | Clínica Base',
+                'meta_title' => 'Equipe Médica e Especialistas | Clínica Base',
                 'meta_description' => 'Conheça os médicos e especialistas da Clínica Base: currículo, registro profissional e áreas de atuação.',
             ],
             [
                 'title' => 'Blog da Saúde',
                 'slug' => 'blog',
                 'content' => 'Artigos informativos, dicas de prevenção e novidades sobre bem-estar preparados por nossa equipe médica.',
-                'meta_title' => 'Blog e Notícias de Saúde | Clínica Base',
+                'meta_title' => 'Blog da Saúde | Clínica Base',
                 'meta_description' => 'Dicas de saúde, prevenção de doenças e informações médicas confiáveis preparadas por especialistas.',
             ],
             [
@@ -381,23 +390,77 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        Testimonial::firstOrCreate(
-            ['author_name' => 'Mariana Silveira'],
+        $testimonialsData = [
             [
-                'author_subtitle' => 'Paciente há 2 anos',
-                'content' => 'Fui atendida na pontualidade, com muita atenção da equipe médica e clareza nas orientações. Recomendo para toda a família!',
+                'author_name' => 'Mariana Silveira',
+                'author_subtitle' => 'Paciente há 2 anos • Icoaraci',
+                'author_photo' => 'testimonials/0aeARoI0ZazJecB0egGIoO0F9xfJYVXljgxaXwQn.webp',
+                'content' => 'O atendimento na Estação Saúde sempre supera as expectativas. Desde a recepção até a consulta com o cardiologista, fui acolhida com muito carinho e pontualidade. Uma clínica completa!',
                 'rating' => 5,
                 'order' => 1,
                 'status' => PublishStatus::Published,
+            ],
+            [
+                'author_name' => 'Carlos Eduardo Mendes',
+                'author_subtitle' => 'Consulta Online • Belém',
+                'author_photo' => null,
+                'content' => 'Utilizei a telemedicina da Estação Saúde para uma consulta de retorno e fiquei impressionado com a facilidade e qualidade da videochamada. Receita digital aceita na farmácia sem problemas.',
+                'rating' => 5,
+                'order' => 2,
+                'status' => PublishStatus::Published,
+            ],
+            [
+                'author_name' => 'Renata Vasconcelos',
+                'author_subtitle' => 'Titular do Cartão Estação Saúde • Ananindeua',
+                'author_photo' => null,
+                'content' => 'Com o Cartão Estação Saúde consigo cuidar da saúde dos meus pais e dos meus filhos com descontos excelentes em consultas e exames laboratoriais. Vale muito a pena!',
+                'rating' => 5,
+                'order' => 3,
+                'status' => PublishStatus::Published,
+            ],
+            [
+                'author_name' => 'João Pedro Alcântara',
+                'author_subtitle' => 'Check-up Preventivo • Unidade Matriz',
+                'author_photo' => null,
+                'content' => 'Realizei meu combo de check-up na unidade matriz da Estação Saúde. Coleta rápida de exames, ultrassom no mesmo dia e resultados liberados com agilidade. Recomendo demais!',
+                'rating' => 5,
+                'order' => 4,
+                'status' => PublishStatus::Published,
+            ],
+            [
+                'author_name' => 'Luciana Ferreira Gomes',
+                'author_subtitle' => 'Tratamento Odontológico • Belém',
+                'author_photo' => null,
+                'content' => 'Ambiente moderno, higienização impecável e profissionais muito dedicados. Meu tratamento odontológico na Estação Saúde foi tranquilo, confortável e com resultado excelente.',
+                'rating' => 5,
+                'order' => 5,
+                'status' => PublishStatus::Published,
+            ],
+        ];
+
+        foreach ($testimonialsData as $tData) {
+            Testimonial::firstOrCreate(
+                ['author_name' => $tData['author_name']],
+                $tData
+            );
+        }
+
+        Convenio::firstOrCreate(
+            ['name' => 'Unimed'],
+            [
+                'logo_path' => null,
+                'website_url' => 'https://www.unimed.coop.br',
+                'order' => 1,
+                'is_active' => true,
             ]
         );
 
-        Partner::firstOrCreate(
-            ['name' => 'Laboratório Central Diagnósticos'],
+        Convenio::firstOrCreate(
+            ['name' => 'Bradesco Saúde'],
             [
-                'logo_path' => 'partners/lab-central.svg',
-                'website_url' => 'https://laboratoriocentral.com.br',
-                'order' => 1,
+                'logo_path' => null,
+                'website_url' => 'https://www.bradescoseguros.com.br',
+                'order' => 2,
                 'is_active' => true,
             ]
         );
@@ -409,19 +472,58 @@ class DatabaseSeeder extends Seeder
         );
 
         if ($headerMenu->items()->count() === 0) {
-            $navItems = [
-                ['label' => 'Início', 'url' => '/', 'order' => 1],
-                ['label' => 'Sobre', 'url' => '/sobre', 'order' => 2],
-                ['label' => 'Consultas', 'url' => '/consultas', 'order' => 3],
-                ['label' => 'Exames', 'url' => '/exames', 'order' => 4],
-                ['label' => 'Combos', 'url' => '/combos', 'order' => 5],
-                ['label' => 'Equipe', 'url' => '/equipe', 'order' => 6],
-                ['label' => 'Cartão de Benefícios', 'url' => '/cartao-de-beneficios', 'order' => 7],
-                ['label' => 'Contato', 'url' => '/contato', 'order' => 8],
+            // Grupo Dropdown: Institucional
+            $institucionalGroup = MenuItem::create([
+                'menu_id' => $headerMenu->id,
+                'parent_id' => null,
+                'is_group' => true,
+                'is_active' => true,
+                'system_key' => 'institucional',
+                'label' => 'Institucional',
+                'url' => null,
+                'order' => 1,
+            ]);
+
+            // Itens dentro de Institucional
+            $institucionalItems = [
+                ['label' => 'Início', 'url' => '/', 'system_key' => 'inicio', 'order' => 1],
+                ['label' => 'Sobre Nós', 'url' => '/sobre', 'system_key' => 'sobre', 'order' => 2],
+                ['label' => 'Equipe Médica', 'url' => '/equipe', 'system_key' => 'equipe', 'order' => 3],
+                ['label' => 'Blog da Saúde', 'url' => '/blog', 'system_key' => 'blog', 'order' => 4],
+                ['label' => 'Contato', 'url' => '/contato', 'system_key' => 'contato', 'order' => 5],
             ];
-            foreach ($navItems as $item) {
+
+            foreach ($institucionalItems as $item) {
                 MenuItem::create([
                     'menu_id' => $headerMenu->id,
+                    'parent_id' => $institucionalGroup->id,
+                    'is_group' => false,
+                    'is_active' => true,
+                    'system_key' => $item['system_key'],
+                    'label' => $item['label'],
+                    'url' => $item['url'],
+                    'order' => $item['order'],
+                ]);
+            }
+
+            // Itens de primeiro nível da barra principal
+            $mainBarItems = [
+                ['label' => 'Consultas', 'url' => '/consultas', 'system_key' => 'consultas', 'order' => 2],
+                ['label' => 'Exames', 'url' => '/exames', 'system_key' => 'exames', 'order' => 3],
+                ['label' => 'Terapias', 'url' => '/terapias', 'system_key' => 'terapias', 'order' => 4],
+                ['label' => 'Odontologia', 'url' => '/odontologia', 'system_key' => 'odontologia', 'order' => 5],
+                ['label' => 'Combos', 'url' => '/combos', 'system_key' => 'combos', 'order' => 6],
+                ['label' => 'Unidades', 'url' => '/contato#nossas-unidades', 'system_key' => 'unidades', 'order' => 7],
+                ['label' => 'Cartão de Benefícios', 'url' => '/cartao-de-beneficios', 'system_key' => 'cartao', 'order' => 8],
+            ];
+
+            foreach ($mainBarItems as $item) {
+                MenuItem::create([
+                    'menu_id' => $headerMenu->id,
+                    'parent_id' => null,
+                    'is_group' => false,
+                    'is_active' => true,
+                    'system_key' => $item['system_key'],
                     'label' => $item['label'],
                     'url' => $item['url'],
                     'order' => $item['order'],
@@ -453,5 +555,7 @@ class DatabaseSeeder extends Seeder
                 ]);
             }
         }
+        // 12. Cadastros Financeiros (Plano de Contas, Formas de Pagamento, Caixas e Centros de Custo)
+        $this->call(FinancialCadastresSeeder::class);
     }
 }

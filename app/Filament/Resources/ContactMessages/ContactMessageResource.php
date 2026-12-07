@@ -23,9 +23,23 @@ class ContactMessageResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedEnvelope;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Contatos & Leads';
+    protected static string|UnitEnum|null $navigationGroup = 'Comunicação & Mensagens';
 
-    protected static ?string $navigationLabel = 'Mensagens de Contato';
+    protected static ?int $navigationSort = 1;
+
+    protected static ?string $navigationLabel = 'Mensagens do Site';
+
+    public static function getNavigationBadge(): ?string
+    {
+        $count = ContactMessage::where('is_read', false)->count();
+
+        return $count > 0 ? (string) $count : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'warning';
+    }
 
     protected static ?string $modelLabel = 'Mensagem';
 

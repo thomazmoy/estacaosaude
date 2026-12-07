@@ -25,6 +25,8 @@ class BannerResource extends Resource
 
     protected static string|UnitEnum|null $navigationGroup = 'Conteúdo Institucional';
 
+    protected static ?int $navigationSort = 1;
+
     protected static ?string $navigationLabel = 'Banners do Site';
 
     protected static ?string $modelLabel = 'Banner';

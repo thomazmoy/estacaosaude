@@ -1,41 +1,252 @@
 @extends('layouts.site')
 
-@section('meta_title', $model->meta_title ?? ($model->title . ' | ' . $settings->clinic_name))
-@section('meta_description', $model->meta_description ?? ($model->summary ?? 'Agende sua consulta de ' . $model->title . ' na ' . $settings->clinic_name))
+@section('meta_title', $model->meta_title ?? ($model->title . ' | Consultas Médicas | ' . $settings->clinic_name))
+@section('meta_description', $model->meta_description ?? ($model->summary ?? 'Agende sua consulta de ' . $model->title . ' na ' . $settings->clinic_name . '. Médicos especialistas e atendimento humanizado.'))
 
 @section('content')
-    <section class="bg-gradient-to-b from-sky-50 to-white py-12 border-b border-slate-100">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <a href="{{ route('consultas') }}" class="text-xs font-semibold text-sky-600 hover:underline inline-flex items-center gap-1 mb-4">
-                ← Voltar para Consultas
-            </a>
-            <span class="text-xs font-bold text-sky-600 uppercase tracking-widest block mb-1">{{ $model->specialty }}</span>
-            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{{ $model->title }}</h1>
+    @php
+        $showPrices = ($settings->show_prices_on_site ?? true) && ($settings->show_consultation_prices ?? true) && ($model->show_price ?? true);
+        $hasDiscount = $showPrices && $model->original_price && $model->price && ($model->original_price > $model->price);
+        $discountPercent = $hasDiscount ? round((($model->original_price - $model->price) / $model->original_price) * 100) : 0;
+        $cleanWhatsapp = preg_replace('/[^0-9]/', '', $settings->whatsapp ?? '');
+        $whatsappMessage = urlencode("Olá! Gostaria de informações e agendar uma consulta de *" . $model->title . "* na " . $settings->clinic_name . ".");
+    @endphp
+
+    {{-- Hero Section / Cabeçalho da Especialidade --}}
+    <section class="relative bg-gradient-to-b from-sky-50/80 via-surface to-page/50 pt-10 pb-12 border-b border-line">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="flex items-center gap-2 text-xs text-ink-muted mb-6 font-medium">
+                <a href="{{ route('home') }}" class="hover:text-brand transition-colors">Início</a>
+                <svg class="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                <a href="{{ route('consultas') }}" class="hover:text-brand transition-colors">Consultas Médicas</a>
+                <svg class="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                <span class="text-ink truncate font-semibold">{{ $model->title }}</span>
+            </nav>
+
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 bg-sky-100/80 border border-sky-200/70 text-brand-strong text-xs font-bold px-3 py-1.5 rounded-full mb-4 shadow-2xs">
+                    <svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    <span>Área / Especialidade: {{ $model->specialty ?? $model->title }}</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-ink tracking-tight leading-tight mb-4">
+                    Consulta com {{ $model->title }}
+                </h1>
+                @if($model->summary)
+                    <p class="text-base sm:text-lg text-ink-muted leading-relaxed font-normal">
+                        {{ $model->summary }}
+                    </p>
+                @endif
+            </div>
         </div>
     </section>
 
-    <section class="py-16 bg-white">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="prose prose-slate max-w-none text-sm sm:text-base leading-relaxed mb-12">
-                <p class="text-lg text-slate-600 font-medium mb-6">
-                    {{ $model->summary }}
-                </p>
-                <div>
-                    {!! nl2br(e($model->content ?? 'Consulta com médico especialista para anamnese aprofundada, exame físico, avaliação de exames anteriores e conduta terapêutica personalizada.')) !!}
-                </div>
-            </div>
+    {{-- Conteúdo Principal e Sidebar de Conversão --}}
+    <section class="py-12 lg:py-16 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
-            <div class="bg-slate-50 border border-slate-200 rounded-3xl p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-                <div>
-                    @if($model->price)
-                        <span class="text-xs text-slate-500 block uppercase">Investimento</span>
-                        <span class="text-3xl font-extrabold text-slate-900">R$ {{ number_format((float) $model->price, 2, ',', '.') }}</span>
-                    @else
-                        <span class="text-base font-bold text-slate-900">Consulte condições de atendimento</span>
+                {{-- Coluna Principal (Conteúdo e Apresentação) --}}
+                <div class="lg:col-span-8 space-y-10">
+
+                    {{-- Imagem da Especialidade --}}
+                    @if($model->image_path)
+                        <div class="relative rounded-3xl overflow-hidden shadow-lg border border-line max-h-[420px] bg-surface-muted group">
+                            <img src="{{ asset('storage/' . ltrim($model->image_path, '/')) }}" alt="{{ $model->title }}" class="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500">
+                            @if($hasDiscount)
+                                <div class="absolute top-4 right-4 bg-emerald-600 text-white text-xs font-black px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                                    <span>DESCONTO ESPECIAL -{{ $discountPercent }}%</span>
+                                </div>
+                            @endif
+                        </div>
                     @endif
+
+                    {{-- Descrição Detalhada Formatada (RichEditor TipTap) --}}
+                    <div class="bg-surface border border-line rounded-3xl p-6 sm:p-8 shadow-xs space-y-5">
+                        <div class="flex items-center gap-3 pb-4 border-b border-line">
+                            <div class="w-10 h-10 rounded-xl bg-sky-100 text-brand flex items-center justify-center font-bold">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                            </div>
+                            <div>
+                                <h2 class="text-xl font-bold text-ink">Como funciona o atendimento médico</h2>
+                                <p class="text-xs text-ink-muted">Avaliação clínica detalhada com foco no diagnóstico preciso e acolhimento.</p>
+                            </div>
+                        </div>
+
+                        <div class="rich-text-content prose prose-slate max-w-none text-ink leading-relaxed text-sm sm:text-base">
+                            {!! $model->content ?? '<p>Consulta com médico especialista para anamnese aprofundada, exame físico, avaliação de exames anteriores e conduta terapêutica personalizada voltada para o seu bem-estar e recuperação integral.</p>' !!}
+                        </div>
+                    </div>
+
+                    {{-- Diferenciais da Consulta na Clínica --}}
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                        <div class="bg-page border border-line/80 rounded-2xl p-5 text-center">
+                            <div class="w-10 h-10 rounded-xl bg-sky-100 text-brand mx-auto flex items-center justify-center mb-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <h4 class="text-sm font-bold text-ink mb-1">Cuidado Humanizado</h4>
+                            <p class="text-xs text-ink-muted">Tempo dedicado a ouvir suas queixas com empatia e respeito.</p>
+                        </div>
+                        <div class="bg-page border border-line/80 rounded-2xl p-5 text-center">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center mb-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                            </div>
+                            <h4 class="text-sm font-bold text-ink mb-1">Exames no Local</h4>
+                            <p class="text-xs text-ink-muted">Possibilidade de solicitar e realizar seus exames sem sair da clínica.</p>
+                        </div>
+                        <div class="bg-page border border-line/80 rounded-2xl p-5 text-center">
+                            <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 mx-auto flex items-center justify-center mb-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <h4 class="text-sm font-bold text-ink mb-1">Agendamento Fácil</h4>
+                            <p class="text-xs text-ink-muted">Escolha dia e horário pelo site ou confirme tudo no WhatsApp.</p>
+                        </div>
+                    </div>
+
                 </div>
-                <a href="{{ route('agendamento') }}" class="w-full sm:w-auto bg-sky-600 hover:bg-sky-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition-colors text-center text-sm">
-                    Agendar Horário Online
+
+                {{-- Coluna Lateral de Conversão (Sticky Sidebar) --}}
+                <div class="lg:col-span-4 sticky top-28 space-y-6">
+
+                    <div class="bg-surface rounded-3xl p-6 sm:p-7 border-2 border-sky-100 shadow-xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-sky-50 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none"></div>
+
+                        <div class="relative z-10">
+                            <div class="flex flex-wrap items-center gap-2 mb-3">
+                                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-strong bg-sky-50 px-2.5 py-1 rounded-md">
+                                    Atendimento Presencial
+                                </span>
+                                @if(($settings->telemedicine_enabled ?? true) && $model->telemedicine_available)
+                                    <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-brand-strong bg-sky-50 px-2.5 py-1 rounded-md border border-sky-200/70">
+                                        <svg class="w-3.5 h-3.5 text-brand shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                                        </svg>
+                                        <span>Disponível Online</span>
+                                    </span>
+                                @endif
+                            </div>
+
+                            {{-- Bloco de Preço --}}
+                            <div class="mb-6 pb-6 border-b border-line">
+                                @if($showPrices && ($model->price || $model->original_price || $model->benefit_card_price || $model->convenio_price !== null))
+                                    <x-site.price-box
+                                        :price="$model->price"
+                                        :original-price="$model->original_price"
+                                        :benefit-card-price="$model->benefit_card_price"
+                                        :convenio-price="$model->convenio_price"
+                                        payment-note="Pagamento na recepção: Cartão, Débito ou Pix."
+                                    />
+                                @else
+                                    <div class="py-2">
+                                        <span class="text-xl font-bold text-ink block">Atendimento Especializado</span>
+                                        <p class="text-xs text-ink-muted mt-1">Consulte valores e disponibilidade de agenda médica para esta especialidade.</p>
+                                    </div>
+                                @endif
+                            </div>
+
+                            {{-- Botões de Chamada para Ação (CTAs) --}}
+                            <div class="space-y-3 mb-6">
+                                @if($settings->online_booking_enabled ?? true)
+                                    <a href="{{ route('agendamento') }}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2.5 bg-brand-primary hover:bg-sky-700 text-on-primary font-bold px-6 py-4 rounded-2xl shadow-lg shadow-sky-600/20 hover:shadow-xl hover:shadow-sky-600/30 hover:-translate-y-0.5 transition-all duration-200 text-sm sm:text-base text-center group">
+                                        <svg class="w-5 h-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                        <span>Agendar Presencial</span>
+                                    </a>
+
+                                    @if(($settings->telemedicine_enabled ?? true) && $model->telemedicine_available)
+                                        <a href="{{ route('agendamento', ['modalidade' => 'online']) }}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2.5 bg-brand-primary hover:bg-sky-700 text-on-primary font-bold px-6 py-3.5 rounded-2xl shadow-md shadow-sky-600/20 hover:-translate-y-0.5 transition-all duration-200 text-sm text-center">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                            <span>Agendar Consulta Online (Vídeo)</span>
+                                        </a>
+                                    @endif
+
+                                    @if($settings->whatsapp)
+                                        <a href="https://wa.me/55{{ $cleanWhatsapp }}?text={{ $whatsappMessage }}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-page hover:bg-surface-muted text-ink hover:text-ink font-semibold px-5 py-3 rounded-2xl border border-line transition-colors text-xs sm:text-sm text-center">
+                                            <x-site.whatsapp-icon class="w-4 h-4 text-emerald-500" />
+                                            <span>Contato Via WhatsApp</span>
+                                        </a>
+                                    @endif
+                                @elseif($settings->whatsapp)
+                                    <a href="https://wa.me/55{{ $cleanWhatsapp }}?text={{ $whatsappMessage }}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-4 rounded-2xl shadow-lg shadow-emerald-600/20 hover:shadow-xl hover:shadow-emerald-600/30 hover:-translate-y-0.5 transition-all duration-200 text-sm sm:text-base text-center group">
+                                        <x-site.whatsapp-icon class="w-5 h-5 text-white" />
+                                        <span>Agendar Consulta pelo WhatsApp</span>
+                                    </a>
+                                @endif
+                            </div>
+
+                            {{-- Selos de Confiança --}}
+                            <div class="space-y-2.5 pt-4 border-t border-line text-xs text-ink-muted">
+                                <div class="flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    <span>Confirmação imediata de horário</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    <span>Direito a retorno conforme avaliação médica</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    <span>Consultórios modernos e climatizados</span>
+                                </div>
+                            </div>
+
+                            {{-- Destaque do Cartão de Benefícios --}}
+                            @if($settings->benefit_card_enabled ?? true)
+                                <div class="mt-6 p-4 rounded-2xl bg-surface-muted/60 border border-line">
+                                    <div class="flex items-start gap-2.5">
+                                        <div class="w-6 h-6 rounded-lg bg-surface border border-line text-brand flex items-center justify-center shrink-0 text-xs font-black shadow-2xs">
+                                            <svg class="w-3.5 h-3.5 text-brand" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <span class="text-xs font-bold text-ink block">Descontos no {{ $settings->benefit_card_title }}</span>
+                                            <p class="text-[11px] text-ink-muted leading-tight mt-0.5">
+                                                Possui nosso Cartão de Benefícios? Pague ainda menos nas suas consultas presenciais.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
+
+                        </div>
+                    </div>
+
+                    {{-- Telefone de Contato --}}
+                    <div class="bg-page border border-line/80 rounded-3xl p-5 text-center">
+                        <span class="text-xs text-ink-muted block mb-1">Tire Suas Dúvidas</span>
+                        <a href="tel:{{ preg_replace('/[^0-9]/', '', $settings->phone ?? '') }}" class="text-base font-bold text-brand-strong hover:text-brand-strong inline-flex items-center gap-2">
+                            <svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            <span>{{ $settings->phone ?? '(91) 9810-0579' }}</span>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    {{-- Banner CTA Final de Fechamento --}}
+    <section class="bg-gradient-to-r from-sky-900 to-slate-900 py-14 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl sm:text-3xl font-black mb-3">Sua saúde não pode esperar</h2>
+            <p class="text-chrome-muted text-sm sm:text-base max-w-2xl mx-auto mb-8">
+                Agende sua consulta de {{ $model->title }} com facilidade e seja atendido por especialistas dedicados ao seu cuidado.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                @if($settings->online_booking_enabled ?? true)
+                    <a href="{{ route('agendamento') }}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-sky-500 hover:bg-sky-400 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition-all text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <span>Agendar Agora Online</span>
+                    </a>
+                @elseif($settings->whatsapp)
+                    <a href="https://wa.me/55{{ $cleanWhatsapp }}?text={{ $whatsappMessage }}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition-all text-sm">
+                        <x-site.whatsapp-icon class="w-4 h-4 text-white" />
+                        <span>Agendar pelo WhatsApp</span>
+                    </a>
+                @endif
+                <a href="{{ route('consultas') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-medium px-6 py-3.5 rounded-xl transition-colors text-sm">
+                    <span>Ver Outras Especialidades</span>
                 </a>
             </div>
         </div>

@@ -23,13 +23,15 @@ class TeamMemberResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedIdentification;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Conteúdo Institucional';
+    protected static string|UnitEnum|null $navigationGroup = 'Gestão Clínica & Atendimento';
 
-    protected static ?string $navigationLabel = 'Corpo Clínico';
+    protected static ?int $navigationSort = 3;
 
-    protected static ?string $modelLabel = 'Membro da Equipe';
+    protected static ?string $navigationLabel = 'Equipe Médica';
 
-    protected static ?string $pluralModelLabel = 'Corpo Clínico';
+    protected static ?string $modelLabel = 'Membro da Equipe Médica';
+
+    protected static ?string $pluralModelLabel = 'Equipe Médica';
 
     protected static ?string $recordTitleAttribute = 'name';
 

@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\BenefitCardPlans\Tables;
 
+use App\Enums\PublishStatus;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 
 class BenefitCardPlansTable
@@ -16,7 +18,13 @@ class BenefitCardPlansTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->reorderable('order')
+            ->defaultSort('order')
             ->columns([
+                TextColumn::make('order')
+                    ->label('Ordem')
+                    ->numeric()
+                    ->sortable(),
                 TextColumn::make('title')
                     ->label('Nome do Plano')
                     ->searchable()
@@ -28,14 +36,19 @@ class BenefitCardPlansTable
                     ->label('Mensalidade')
                     ->money('BRL')
                     ->sortable(),
-                TextColumn::make('order')
-                    ->label('Ordem')
-                    ->numeric()
+                TextColumn::make('annual_price')
+                    ->label('Anuidade')
+                    ->money('BRL')
+                    ->sortable()
+                    ->placeholder('-'),
+                IconColumn::make('is_popular')
+                    ->label('Mais Popular')
+                    ->boolean()
                     ->sortable(),
-                TextColumn::make('status')
-                    ->label('Status')
-                    ->badge()
-                    ->searchable(),
+                ToggleColumn::make('status')
+                    ->label('Ativo')
+                    ->getStateUsing(fn ($record): bool => $record->status === PublishStatus::Published)
+                    ->updateStateUsing(fn ($record, bool $state): PublishStatus => tap($state ? PublishStatus::Published : PublishStatus::Draft, fn ($s) => $record->update(['status' => $s]))),
                 IconColumn::make('noindex')
                     ->label('Sem Indexação')
                     ->boolean()

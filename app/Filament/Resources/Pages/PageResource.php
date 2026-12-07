@@ -25,6 +25,8 @@ class PageResource extends Resource
 
     protected static string|UnitEnum|null $navigationGroup = 'Conteúdo Institucional';
 
+    protected static ?int $navigationSort = 5;
+
     protected static ?string $navigationLabel = 'Páginas';
 
     protected static ?string $modelLabel = 'Página';

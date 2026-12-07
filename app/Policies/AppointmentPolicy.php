@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Policies;
+
+use App\Models\Appointment;
+use App\Models\User;
+
+class AppointmentPolicy
+{
+    public function viewAny(User $user): bool
+    {
+        return $user->hasPermission('appointments.view');
+    }
+
+    public function view(User $user, Appointment $appointment): bool
+    {
+        return $user->hasPermission('appointments.view');
+    }
+
+    public function create(User $user): bool
+    {
+        return $user->hasPermission('appointments.create');
+    }
+
+    public function update(User $user, Appointment $appointment): bool
+    {
+        return $user->hasPermission('appointments.edit');
+    }
+
+    public function delete(User $user, Appointment $appointment): bool
+    {
+        return $user->hasPermission('appointments.delete');
+    }
+}
